@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription - ComplaintSys</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg, #198754, #157347);
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.card-register {
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.logo-title {
+    font-weight: bold;
+    color: #198754;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-md-6">
+
+<div class="card card-register p-4 bg-white">
+
+<div class="text-center mb-4">
+<h3 class="logo-title">
+<i class="bi bi-person-plus-fill me-2"></i>
+ComplaintSys
+</h3>
+<p class="text-muted">Créer un compte</p>
+</div>
+
+<form id="registerForm">
+
+<div class="mb-3">
+<label class="form-label">Nom complet</label>
+<input type="text" id="nom" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Email</label>
+<input type="email" id="email" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Mot de passe</label>
+<input type="password" id="password" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Confirmer le mot de passe</label>
+<input type="password" id="confirmPassword" class="form-control" required>
+</div>
+
+<div class="d-grid">
+<button type="submit" class="btn btn-success">
+<i class="bi bi-check-circle-fill me-2"></i>
+S'inscrire
+</button>
+</div>
+
+</form>
+
+<div id="errorMessage" class="alert alert-danger mt-3 d-none"></div>
+<div id="successMessage" class="alert alert-success mt-3 d-none">
+Inscription réussie ! Redirection...
+</div>
+
+<div class="text-center mt-3">
+<small>Déjà un compte ?
+<a href="connexion.html">Se connecter</a>
+</small>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+let nom = document.getElementById("nom").value;
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+let confirmPassword = document.getElementById("confirmPassword").value;
+
+let errorMessage = document.getElementById("errorMessage");
+let successMessage = document.getElementById("successMessage");
+
+errorMessage.classList.add("d-none");
+successMessage.classList.add("d-none");
+
+// Vérification mot de passe
+if(password !== confirmPassword){
+errorMessage.textContent = "Les mots de passe ne correspondent pas.";
+errorMessage.classList.remove("d-none");
+return;
+}
+
+// Récupérer utilisateurs existants
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+// Vérifier si email existe déjà
+if(users.some(u => u.email === email)){
+errorMessage.textContent = "Cet email est déjà utilisé.";
+errorMessage.classList.remove("d-none");
+return;
+}
+
+// Définir rôle automatiquement
+let role = "user";
+
+// Si c’est le tout premier compte → devient admin
+if(users.length === 0){
+role = "admin";
+}
+
+users.push({
+nom: nom,
+email: email,
+password: password,
+role: role
+});
+
+localStorage.setItem("users", JSON.stringify(users));
+
+successMessage.classList.remove("d-none");
+
+setTimeout(() => {
+window.location.href = "connexion.html";
+}, 1500);
+
+});
+</script>
+
+</body>
+</html>
