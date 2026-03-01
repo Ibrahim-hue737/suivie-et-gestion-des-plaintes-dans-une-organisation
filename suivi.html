@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suivi des plaintes - ComplaintSys</title>
+
+<!-- Bootstrap 5.3.8 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar {
+    background-color: #0d6efd;
+}
+
+.section-suivi {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.card-resultat {
+    border-left: 6px solid #0d6efd;
+}
+
+.footer {
+    background: #0d6efd;
+    color: white;
+    padding: 20px;
+    margin-top: 60px;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+<a class="navbar-brand fw-bold" href="../index.html">
+<i class="bi bi-shield-fill-check me-2"></i>
+ComplaintSys
+</a>
+
+<div class="ms-auto">
+<a href="deposer-plainte.html" class="btn btn-light btn-sm me-2">
+<i class="bi bi-plus-circle"></i>
+Déposer
+</a>
+</div>
+</div>
+</nav>
+
+<!-- CONTENU -->
+<div class="container my-5">
+<div class="row justify-content-center">
+<div class="col-md-8">
+
+<div class="section-suivi">
+
+<h3 class="text-center mb-4">
+<i class="bi bi-search me-2"></i>
+Suivi d'une plainte
+</h3>
+
+<form id="suiviForm">
+<div class="mb-3">
+<label class="form-label">Numéro de référence</label>
+<input type="text" id="numeroRecherche" class="form-control" placeholder="Ex: PL-123456789" required>
+</div>
+
+<div class="d-grid">
+<button type="submit" class="btn btn-primary">
+<i class="bi bi-search me-2"></i>
+Vérifier le statut
+</button>
+</div>
+</form>
+
+<div id="resultatContainer" class="mt-4 d-none">
+<div class="card card-resultat p-3">
+
+<h5>Numéro : <span id="resNumero"></span></h5>
+<p><strong>Sujet :</strong> <span id="resSujet"></span></p>
+<p><strong>Catégorie :</strong> <span id="resCategorie"></span></p>
+<p><strong>Date :</strong> <span id="resDate"></span></p>
+<p><strong>Statut :</strong> 
+<span id="resStatut" class="badge bg-primary"></span>
+</p>
+
+</div>
+</div>
+
+<div id="notFound" class="alert alert-danger mt-4 d-none">
+Aucune plainte trouvée avec ce numéro.
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+© 2026 ComplaintSys - Suivi professionnel des plaintes
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* ===== SUIVI PLAINTE ===== */
+
+document.getElementById("suiviForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+let numeroRecherche = document.getElementById("numeroRecherche").value;
+let plaintes = JSON.parse(localStorage.getItem("plaintes")) || [];
+
+let plainte = plaintes.find(p => p.numero === numeroRecherche);
+
+document.getElementById("resultatContainer").classList.add("d-none");
+document.getElementById("notFound").classList.add("d-none");
+
+if(plainte){
+
+document.getElementById("resNumero").textContent = plainte.numero;
+document.getElementById("resSujet").textContent = plainte.sujet;
+document.getElementById("resCategorie").textContent = plainte.categorie;
+document.getElementById("resDate").textContent = plainte.date;
+document.getElementById("resStatut").textContent = plainte.statut;
+
+document.getElementById("resultatContainer").classList.remove("d-none");
+
+}else{
+document.getElementById("notFound").classList.remove("d-none");
+}
+});
+
+</script>
+
+</body>
+</html>

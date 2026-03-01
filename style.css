@@ -1,0 +1,33 @@
+body {
+    background-color: #f6f6f6;
+}
+
+.card {
+    border-radius: 1vh;
+}
+
+.card h3 {
+    font-weight: bold;
+}
+
+.navbar {
+    padding: 15px 0;
+    background-color: orangered;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    font-weight: 500;
+    padding-left: 2vh;
+}
+
+.nav-link:hover {
+    border-left:  0.5vh solid white;
+    border-radius: 4vh;
+    border-right: 0.5vh solid white;
+    width: 17%;
+}

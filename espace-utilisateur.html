@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Utilisateur - ComplaintSys</title>
+
+<!-- Bootstrap 5.3.8 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body {
+    background-color: #f0f6f9;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar {
+    background-color: #0d6efd;
+}
+
+.card-dashboard {
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.footer {
+    background: #0d6efd;
+    color: white;
+    padding: 20px;
+    margin-top: 60px;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+<a class="navbar-brand fw-bold" href="../index.html">
+<i class="bi bi-shield-fill-check me-2"></i>
+ComplaintSys
+</a>
+
+<div class="ms-auto">
+<a href="../public/deposer-plainte.html" class="btn btn-light btn-sm me-2">
+<i class="bi bi-plus-circle"></i>
+Nouvelle plainte
+</a>
+<button onclick="logout()" class="btn btn-danger btn-sm">
+<i class="bi bi-box-arrow-right"></i>
+Déconnexion
+</button>
+</div>
+</div>
+</nav>
+
+<!-- CONTENU -->
+<div class="container my-5">
+
+<h3 class="mb-4">
+<i class="bi bi-person-circle me-2"></i>
+Tableau de bord utilisateur
+</h3>
+
+<div class="card card-dashboard p-4">
+
+<h5 class="mb-3">Mes plaintes</h5>
+
+<table class="table table-striped table-hover">
+<thead class="table-primary">
+<tr>
+<th>Numéro</th>
+<th>Sujet</th>
+<th>Catégorie</th>
+<th>Date</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody id="tablePlaintes">
+</tbody>
+</table>
+
+<div id="noData" class="alert alert-info d-none">
+Aucune plainte enregistrée.
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+© 2026 ComplaintSys - Espace utilisateur sécurisé
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* ===== VÉRIFICATION AUTH ===== */
+
+let role = localStorage.getItem("role");
+let currentUser = localStorage.getItem("currentUser");
+
+if(!role || !currentUser){
+window.location.href = "../connexion.html";
+}
+
+/* ===== AFFICHAGE PLAINTE ===== */
+
+let plaintes = JSON.parse(localStorage.getItem("plaintes")) || [];
+let table = document.getElementById("tablePlaintes");
+let noData = document.getElementById("noData");
+
+if(plaintes.length === 0){
+noData.classList.remove("d-none");
+}else{
+plaintes.forEach(p => {
+
+let badgeColor = "bg-primary";
+
+if(p.statut === "Traité") badgeColor = "bg-success";
+if(p.statut === "Rejeté") badgeColor = "bg-danger";
+
+table.innerHTML += `
+<tr>
+<td>${p.numero}</td>
+<td>${p.sujet}</td>
+<td>${p.categorie}</td>
+<td>${p.date}</td>
+<td><span class="badge ${badgeColor}">${p.statut}</span></td>
+</tr>
+`;
+
+});
+}
+
+/* ===== LOGOUT ===== */
+
+function logout(){
+localStorage.removeItem("role");
+localStorage.removeItem("currentUser");
+window.location.href = "../connexion.html";
+}
+
+
+</script>
+
+</body>
+</html>
